@@ -18,6 +18,10 @@
     <link rel="preload" href="{{ url_for('static', filename='images/logo.svg') }}" as="image" type="image/svg+xml" fetchpriority="high">
     <link rel="preload" href="{{ url_for('static', filename='css/dashboard.min.css') }}?v=chart-readability-20260821" as="style">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.min.css') }}?v=chart-readability-20260821">
+    {% if article.calculator == "electricity-cost" %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/electricity-cost.css') }}?v=1">
+    <script defer src="{{ url_for('static', filename='js/electricity-cost.js') }}?v=1"></script>
+    {% endif %}
     {% include "partials/structured_data.html" %}
     {% include "partials/google_analytics.html" %}
     {% include "partials/microsoft_clarity.html" %}
@@ -86,11 +90,14 @@
 
             <div class="article-content">
                 {% for section in article.sections %}
-                <section id="{{ section.id }}" class="card article-prose-section">
+                <section id="{{ section.id }}" class="{{ 'cost-calculator-section' if section.calculator else 'card' }} article-prose-section">
                     <h2>{{ section.heading }}</h2>
                     {% for paragraph in section.paragraphs %}
                     <p>{{ paragraph }}</p>
                     {% endfor %}
+                    {% if section.calculator and article.calculator == "electricity-cost" %}
+                    {% include "partials/electricity_cost_calculator.html" %}
+                    {% endif %}
                     {% if section.table %}
                     <div class="article-table-wrap" role="region" aria-label="{{ section.heading }} table" tabindex="0">
                         <table class="article-table">
@@ -113,6 +120,21 @@
                             </tbody>
                         </table>
                     </div>
+                    {% endif %}
+                    {% if section.bullets %}
+                    <ul>
+                        {% for item in section.bullets %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                    {% for paragraph in section.paragraphs_after or [] %}
+                    <p>{{ paragraph }}</p>
+                    {% endfor %}
+                    {% if section.links %}
+                    <nav class="topic-list" aria-label="{{ section.heading }} resources">
+                        {% for link in section.links %}
+                        <a href="{{ link.url }}" {% if link.url.startswith('https://') %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
+                        {% endfor %}
+                    </nav>
                     {% endif %}
                 </section>
                 {% if loop.index == 2 %}

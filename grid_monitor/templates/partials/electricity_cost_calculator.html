@@ -1,0 +1,58 @@
+<div class="electricity-cost" data-electricity-cost data-clarity-mask="true" aria-describedby="cost-method cost-privacy">
+    <fieldset disabled class="cost-inputs">
+        <legend>Business electricity assumptions</legend>
+        <div class="cost-fields">
+            <div>
+                <label for="cost-load">Average generator load <span>(kW)</span></label>
+                <input id="cost-load" data-cost-input="load" type="number" inputmode="decimal" min="0" max="100000" step="0.1" value="25" required aria-describedby="cost-error">
+            </div>
+            <div>
+                <label for="cost-hours">Generator operating hours per day</label>
+                <input id="cost-hours" data-cost-input="hours" type="number" inputmode="decimal" min="0" max="24" step="0.25" value="4" required aria-describedby="cost-error">
+            </div>
+            <div>
+                <label for="cost-days">Operating days per month</label>
+                <input id="cost-days" data-cost-input="days" type="number" inputmode="numeric" min="0" max="31" step="1" value="26" required aria-describedby="cost-error">
+            </div>
+            <div>
+                <label for="cost-diesel">Diesel electricity rate <span>(&#8358;/kWh)</span></label>
+                <input id="cost-diesel" data-cost-input="diesel" type="number" inputmode="decimal" min="0" max="10000" step="0.01" value="645" required aria-describedby="cost-error">
+            </div>
+            <div>
+                <label for="cost-grid">Grid electricity rate <span>(&#8358;/kWh)</span></label>
+                <input id="cost-grid" data-cost-input="grid" type="number" inputmode="decimal" min="0" max="10000" step="0.01" value="185" required aria-describedby="cost-error">
+            </div>
+        </div>
+        <div class="cost-actions">
+            <button type="button" data-cost-reset class="cost-reset" title="Restore the illustrative example">Reset example</button>
+            <button type="button" data-cost-copy class="cost-reset">Copy estimate</button>
+        </div>
+    </fieldset>
+    <div class="cost-messages">
+        <p id="cost-error" class="cost-error" role="status" aria-live="polite"></p>
+        <p data-copy-status class="cost-copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <div data-copy-fallback hidden>
+        <label for="cost-copy-text">Estimate to copy</label>
+        <textarea id="cost-copy-text" readonly rows="8"></textarea>
+    </div>
+    <noscript><p>Enable JavaScript to change the assumptions. The results below show the illustrative 25 kW, 4 hour, 26 day example.</p></noscript>
+    <div class="cost-results" aria-live="polite" aria-atomic="true">
+        <dl>
+            <div><dt>Monthly backup energy</dt><dd><output data-cost-result="energy">2,600</output> <span>kWh</span></dd></div>
+            <div><dt>Diesel electricity cost</dt><dd><output data-cost-result="diesel">&#8358;1,677,000</output></dd></div>
+            <div><dt>Equivalent grid cost</dt><dd><output data-cost-result="grid">&#8358;481,000</output></dd></div>
+            <div class="cost-difference"><dt>Additional monthly cost</dt><dd><output data-cost-result="monthly">&#8358;1,196,000</output></dd></div>
+            <div class="cost-difference"><dt>Annualised additional cost</dt><dd><output data-cost-result="annual">&#8358;14,352,000</output></dd></div>
+        </dl>
+    </div>
+    <figure class="cost-comparison" aria-labelledby="cost-comparison-title">
+        <figcaption id="cost-comparison-title">Monthly electricity cost comparison</figcaption>
+        <div class="cost-bar-row"><span>Diesel electricity</span><div class="cost-bar-track" aria-hidden="true"><span data-cost-bar="diesel" style="width:100%"></span></div></div>
+        <div class="cost-bar-row"><span>Equivalent grid electricity</span><div class="cost-bar-track" aria-hidden="true"><span data-cost-bar="grid" style="width:28.6822%"></span></div></div>
+        <p class="cost-note">Both bars start at zero and use the same scale. Exact amounts appear in the results above.</p>
+    </figure>
+    <p id="cost-method" class="cost-note">Energy = kW &#215; hours/day &#215; days/month. Additional cost = diesel cost &#8722; equivalent grid cost. Costs are rounded to the nearest kobo. Annualised cost assumes 12 months of unchanged load, operating hours, operating days and electricity rates, not a forecast or guaranteed saving. A negative difference means backup is cheaper under the entered assumptions.</p>
+    <p class="cost-note">Defaults: 25 kW, 4 hours/day and 26 days/month. Diesel &#8358;645/kWh and grid &#8358;185/kWh are calculated midpoints of the model-based diesel and Band A ranges in the <a href="https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf#page=43" target="_blank" rel="noopener noreferrer">Ministry's 7 December 2026 update, page 43</a>, not verified facility costs or universal tariffs. Use comparable cost boundaries; this comparison excludes indirect losses and does not establish investment returns.</p>
+    <p id="cost-privacy" class="cost-note">Inputs are processed in this browser, not saved or submitted by this calculator. Copy estimate writes to your clipboard only when you request it. Existing site analytics are described in the <a href="/privacy-policy">Privacy Policy</a>.</p>
+</div>

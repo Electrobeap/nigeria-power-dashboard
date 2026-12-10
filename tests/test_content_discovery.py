@@ -1,7 +1,7 @@
 """Educational resources must stay discoverable without becoming research papers."""
 from datetime import date, datetime, timezone
 import json
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
@@ -28,9 +28,9 @@ def empty_catalog(app, tmp_path):
     app.config["RESEARCH_CONTENT_DIR"] = str(tmp_path)
 
 
-def test_all_ten_guides_discoverable_without_research(client):
+def test_all_guides_discoverable_without_research(client):
     page = soup(client, "/research")
-    assert len(ARTICLES) == 10
+    assert len(ARTICLES) >= 10
     assert page.select_one("#research-publications")
     assert "No research publications yet" in page.select_one("#research-publications").get_text()
     assert not page.select("#research-publications .research-guide-card")
@@ -98,15 +98,16 @@ def test_each_article_metadata_attribution_and_accessibility(client, app, articl
     assert node["author"]["url"].endswith("/about")
     assert node["datePublished"] == article["published_at"]
     assert node["dateModified"] == article["updated_at"]
-    assert node["datePublished"] == "2026-07-15"
-    assert node["dateModified"] == "2026-07-15"
+    if article["slug"] != "hidden-cost-of-unreliable-electricity-nigeria":
+        assert node["datePublished"] == "2026-07-15"
+        assert node["dateModified"] == "2026-07-15"
     assert date.fromisoformat(node["dateModified"]) <= date.today()
     assert len(node["citation"]) == len(article["references"])
     assert page.select(f'time[datetime="{article["published_at"]}"]')
     assert len(page.select('meta[property="og:title"]')) == 1
     assert page.select_one('meta[property="og:url"]')["content"] == canonical
-    assert page.select_one('meta[property="og:image"]')["content"] == article["social_image"]
-    assert page.select_one('meta[name="twitter:image"]')["content"] == article["social_image"]
+    assert page.select_one('meta[property="og:image"]')["content"] == urljoin(canonical, article["social_image"])
+    assert page.select_one('meta[name="twitter:image"]')["content"] == urljoin(canonical, article["social_image"])
     assert page.select_one('meta[property="article:published_time"]')["content"] == article["published_at"]
     assert page.select_one('meta[property="article:modified_time"]')["content"] == article["updated_at"]
     assert page.select_one('a[href="/research"]')
@@ -123,9 +124,9 @@ def test_each_article_metadata_attribution_and_accessibility(client, app, articl
 
 
 def test_unique_metadata_and_stable_sitemap_entries(client, app):
-    assert len({a["title"] for a in ARTICLES}) == 10
-    assert len({a["description"] for a in ARTICLES}) == 10
-    assert len({a["url"] for a in ARTICLES}) == 10
+    assert len({a["title"] for a in ARTICLES}) == len(ARTICLES)
+    assert len({a["description"] for a in ARTICLES}) == len(ARTICLES)
+    assert len({a["url"] for a in ARTICLES}) == len(ARTICLES)
     xml = ET.fromstring(client.get("/sitemap.xml").data)
     entries = [node.text for node in xml.findall("{*}url/{*}loc")]
     robots = RobotFileParser()
