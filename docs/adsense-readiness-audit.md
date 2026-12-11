@@ -97,6 +97,38 @@ Reviewed public documents on 10 December 2026:
 
 ## Release checklist and validation
 
+### Verification completed on 11 December 2026
+
+The existing implementation at commit
+`f21e1fd6b5c4b89311575e752b6676662c11d13e` was recovered unchanged; all 15
+changed files were reviewed. The working tree and index were clean. The original
+checkout's unrelated dashboard edits were not transferred or overwritten.
+
+Verified GitHub Actions results for that implementation:
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Research publishing and public-content regressions | 284 passed, 1 skipped | [Research validation](https://github.com/Electrobeap/nigeria-power-dashboard/actions/runs/48525453318) |
+| Complete suite, SQLite | 284 passed, 1 skipped | [SQLite job](https://github.com/Electrobeap/nigeria-power-dashboard/actions/runs/48525453133/job/149078876988) |
+| Complete suite, PostgreSQL | 285 passed | [PostgreSQL job](https://github.com/Electrobeap/nigeria-power-dashboard/actions/runs/48525453133/job/149078877041) |
+
+The SQLite/research skip is the PostgreSQL-only concurrency test; it passes in
+the PostgreSQL job. The 16 existing warnings concern Flask-Migrate's deprecated
+`get_engine` call, not this editorial change. Existing CI compilation, dependency
+consistency, static-analysis and research-record checks passed. Browser tests
+cover desktop/tablet/mobile, labels, reset/copy behavior, clipboard denial,
+invalid and zero inputs, negative differences, image loading, stable result
+dimensions, overflow and console errors. These are controlled tests, not evidence
+of live third-party consent behavior, Google indexing or AdSense approval.
+
+The five calculator outputs in the acceptance table above pass with the exact
+approved 25 kW / 4-hour / 26-day defaults. The article remains public. Canonical,
+Article JSON-LD, social images, internal links, sitemap and crawler permissions
+pass regression checks. No implementation failure remains open from these runs.
+The external owner checks in this audit remain outstanding.
+
+### Reproducing checks
+
 Run `python -m pytest -q tests/test_energy_cost_article.py tests/test_content_discovery.py tests/test_discovery_browser.py`,
 then the complete existing test suite. Run Python compilation, JS syntax checks
 and the existing GitHub Actions SQLite/PostgreSQL matrix. Final results and run
