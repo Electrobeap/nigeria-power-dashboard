@@ -16,8 +16,9 @@ facility pilot, Jirow Technologies Limited attribution and the existing Contact
 page for enquiries. The default scenario is exactly 25 kW, 4 hours/day and 26
 days/month; the earlier provisional 20 kW / 5-hour scenario was replaced before
 commit. No facility findings, participation records or pilot results are invented.
-The proposed editorial date is 2026-12-10; confirm the actual publication date at
-release rather than presenting a future deployment as an earlier publication.
+The owner authorized a controlled release on 11 December 2026. The article's
+publication and modification dates are 2026-12-11 for that release candidate;
+if release is delayed to a different date, update them before publication.
 Original ten-article dates are untouched.
 
 ## Verified in source and automated checks
@@ -33,7 +34,7 @@ Original ten-article dates are untouched.
 | Privacy disclosures | `CONTENT_PAGES["privacy-policy"]` discloses GA4/Clarity, hosting logs, essential account cookies and account records. Existing account-private templates remain separate. | It is not a complete advertising privacy disclosure. Before ads, review Google advertising cookies, vendors, personalisation choices/opt-outs, operator identity, retention/contact rights and any applicable consent obligations. Do not state that a cookie banner alone establishes compliance. |
 | Consent controls | Public templates include existing GA4/Clarity partials. No CMP or explicit consent-mode gating was found in the inspected templates/scripts. This phase does not silently change those integrations. | Owner must audit current analytics consent behavior and applicable audience/jurisdiction requirements, then implement/review an appropriate consent solution before ad activation. Google requires a certified CMP integrated with TCF for the applicable EEA/UK/Swiss advertising use cases. |
 | Calculator privacy | The calculator uses no API, form submission, URL state, storage or analytics events. Inputs have no submitted names. Copy estimate writes to the clipboard only on explicit action, with a local selectable-text fallback. Calculator/results/fallback are Clarity-masked; existing analytics tags are preserved. | Confirm masking in the real Clarity project and inspect actual analytics network traffic. Controlled tests do not establish third-party compliance. |
-| About/contact | Public About, Contact, Privacy and Terms pages exist. About/Contact use `CONTACT_EMAIL`, `RESEARCH_EMAIL`, `ADS_EMAIL`; default addresses are configuration fallbacks, not evidence of working mailboxes. | Owner must verify monitored addresses, operator details and accuracy of representations. No test email was sent. |
+| About/contact | Public About, Contact, Privacy and Terms pages exist. About/Contact use `CONTACT_EMAIL`, `RESEARCH_EMAIL`, `ADS_EMAIL`. On 11 December 2026 the live Contact page displayed hello@nigeriapowerdata.com, the domain returned Zoho MX records, and the owner explicitly confirmed this mailbox is active and monitored. | No test email was sent; delivery was not independently tested. Maintain the monitored address and accurate operator details. |
 | Ad layout | `partials/ad_placeholder.html` reserves space. The homepage has a bottom placement; articles have title, mid-content and before-related placements. The calculator is not split by an ad. `AD_RENDER_MODE` defaults to placeholder; even the existing adsense mode only supplies an empty mount. | Keep live code absent. Review labels, density, accidental-click risk and responsive sizes with actual creatives before serving ads. Do not add ads between dashboard KPIs/charts. |
 | ads.txt | No root ads.txt route or actual publisher record is present in this baseline. It is not fabricated in this PR. | Once the account supplies its exact authorised-seller line, add a reviewed root `/ads.txt` text response and verify crawling. Google describes ads.txt as recommended, not a universal approval guarantee. Never insert example publisher IDs as real credentials. |
 | Publisher verification | No AdSense publisher verification meta tag or ad-serving script is installed. Existing GA4/Clarity identifiers are unrelated and cannot establish publisher ownership. | Use only the owner-supplied verification method. A shared head partial across public templates or a verified ads.txt response is an integration point for a separate reviewed change; do not inject ad code into private account/billing pages. |
@@ -139,8 +140,8 @@ Artwork source is `grid_monitor/static/images/articles/hidden-cost-of-unreliable
 and 1200x630 PNG derivatives using the optional authoring dependency `sharp`.
 It is not required by Flask, Render or CI; no production package was added.
 
-Before merge, the owner must review the rendered approved copy and confirm the
-publication date. Before ads, complete privacy/consent and publisher verification
+Before merge, complete the owner's controlled-release gates, including enquiry
+channel verification and passing final checks. Before ads, complete privacy/consent and publisher verification
 work, inspect actual ads.txt and crawl responses, and obtain Google's own review.
 No new environment variables, database migrations, subscription changes,
 production deployment or automatic merge are part of this phase.

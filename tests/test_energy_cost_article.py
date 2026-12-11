@@ -29,7 +29,7 @@ def test_public_article_metadata_and_editorial_provenance(client, app):
     article = get_article(SLUG)
     assert article["category"] == "Data Analysis"
     assert article["author"] == "Nigeria Power Data Team"
-    assert article["published_at"] == article["updated_at"] == "2026-12-10"
+    assert article["published_at"] == article["updated_at"] == "2026-12-11"
     assert featured_article()["slug"] == SLUG
     assert len([a for a in ARTICLES if a.get("featured")]) == 1
     assert len([a for a in ARTICLES if a["slug"] != SLUG]) == 10

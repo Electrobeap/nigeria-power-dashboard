@@ -9,8 +9,9 @@ illustration and browser-only calculator add no subscription dependency.
 The original ten records and their recorded dates remain unchanged.
 
 The owner supplied the approved manuscript and 25 kW / 4-hour / 26-day calculator
-specification on 10 December 2026. Confirm the proposed 2026-12-10 editorial date
-against the actual release before publication. See [AdSense readiness audit](adsense-readiness-audit.md)
+specification on 10 December 2026. The owner-authorized release candidate uses
+2026-12-11 for publication and modification; release remains subject to the
+approved validation gates. See [AdSense readiness audit](adsense-readiness-audit.md)
 for source verification, calculator assumptions and outstanding external checks.
 The historical audit below remains the evidence record for the original ten guides.
 
