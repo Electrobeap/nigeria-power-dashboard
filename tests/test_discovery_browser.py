@@ -41,7 +41,7 @@ def test_discovery_and_articles_responsive_without_overlap(app, tmp_path):
                         assert box is not None and box["width"] > 0 and box["height"] > 0
                     if path == "/research":
                         cards = page.locator(".research-guide-card")
-                        assert cards.count() == 10
+                        assert cards.count() == len(ARTICLES)
                         for card in cards.all():
                             image = card.locator(".research-guide-image").bounding_box()
                             title = card.locator("h3").bounding_box()

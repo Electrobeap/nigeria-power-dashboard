@@ -1,5 +1,20 @@
 # Article discovery and SEO audit
 
+## Editorial phase 1 addendum (10 December 2026)
+
+The catalogue now includes the proposed flagship Data Analysis article at
+`/articles/hidden-cost-of-unreliable-electricity-nigeria`. It reuses the public
+article route, social metadata, Article JSON-LD and generated sitemap. Its local
+illustration and browser-only calculator add no subscription dependency.
+The original ten records and their recorded dates remain unchanged.
+
+The owner supplied the approved manuscript and 25 kW / 4-hour / 26-day calculator
+specification on 10 December 2026. The owner-authorized release candidate uses
+2026-12-11 for publication and modification; release remains subject to the
+approved validation gates. See [AdSense readiness audit](adsense-readiness-audit.md)
+for source verification, calculator assumptions and outstanding external checks.
+The historical audit below remains the evidence record for the original ten guides.
+
 ## Scope and evidence
 
 Audited the ten records in grid_monitor/services/articles.py at main

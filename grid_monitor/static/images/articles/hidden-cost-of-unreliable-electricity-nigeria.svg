@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">The hidden cost of unreliable electricity</title>
+  <desc id="desc">An interrupted grid connection, a Nigerian business and a backup generator show how an electricity supply gap becomes an operating cost. Original editorial illustration, not measured data.</desc>
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <path d="M64 124H1216M64 640H1216" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-family="Inter,Arial,sans-serif" fill="#0b1f3a">
+    <text x="64" y="70" font-size="28" font-weight="700">NIGERIA POWER DATA</text>
+    <text x="1216" y="70" text-anchor="end" font-size="18" fill="#008751">ENERGY COST INTELLIGENCE</text>
+    <text x="64" y="196" font-size="38" font-weight="700">When the grid stops, costs keep running.</text>
+    <text x="64" y="234" font-size="21" fill="#475569">Electricity supply. Business continuity. The backup bill.</text>
+  </g>
+  <path d="M64 578H1216" stroke="#cbd5e1" stroke-width="3"/>
+  <g stroke="#0b1f3a" stroke-width="7" stroke-linejoin="round" fill="none">
+    <path d="M134 574L192 290L250 574M154 472H230M165 416H219M176 359H208M134 574L230 472L165 416L208 359M250 574L154 472L219 416L176 359"/>
+    <path d="M111 360H273L208 330H176ZM98 417H286L219 389H165Z"/>
+  </g>
+  <g fill="#008751">
+    <circle cx="111" cy="365" r="7"/><circle cx="273" cy="365" r="7"/>
+    <circle cx="98" cy="422" r="7"/><circle cx="286" cy="422" r="7"/>
+  </g>
+  <path d="M279 364H338M404 364H480" stroke="#2563eb" stroke-width="6" fill="none"/>
+  <path d="M361 343L346 383M390 343L375 383" stroke="#f59e0b" stroke-width="8"/>
+  <path d="M292 420H480" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 9"/>
+  <g>
+    <path d="M484 361L622 310L760 361V575H484Z" fill="#e1f0e9" stroke="#008751" stroke-width="4"/>
+    <path d="M467 362L622 303L777 362" fill="none" stroke="#008751" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="511" y="393" width="66" height="58" fill="#fff" stroke="#008751" stroke-width="3"/>
+    <rect x="597" y="393" width="66" height="58" fill="#fff" stroke="#008751" stroke-width="3"/>
+    <rect x="683" y="393" width="49" height="58" fill="#fff" stroke="#008751" stroke-width="3"/>
+    <path d="M511 484H732V575H511Z" fill="#fff" stroke="#008751" stroke-width="3"/>
+    <path d="M530 500H713M530 516H713M530 532H713M530 548H713" stroke="#cbd5e1" stroke-width="3"/>
+    <rect x="709" y="535" width="8" height="18" rx="2" fill="#0b1f3a"/>
+  </g>
+  <path d="M761 511H837V467H913" fill="none" stroke="#2563eb" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M795 499L779 511L795 523" fill="none" stroke="#2563eb" stroke-width="4"/>
+  <g>
+    <rect x="914" y="430" width="255" height="134" rx="8" fill="#0b1f3a"/>
+    <rect x="934" y="450" width="131" height="83" rx="4" fill="#f8fafc"/>
+    <path d="M952 467H1047M952 482H1047M952 497H1047M952 512H1047" stroke="#94a3b8" stroke-width="4"/>
+    <rect x="1085" y="452" width="61" height="36" rx="4" fill="#008751"/>
+    <circle cx="1101" cy="510" r="6" fill="#f59e0b"/><circle cx="1127" cy="510" r="6" fill="#f8fafc"/>
+    <path d="M965 430V411H1009V430M1125 430V399H1146" fill="none" stroke="#0b1f3a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M933 570H1151" stroke="#0b1f3a" stroke-width="10"/>
+  </g>
+  <g fill="#f59e0b">
+    <rect x="946" y="351" width="28" height="29" rx="3"/>
+    <rect x="988" y="333" width="28" height="47" rx="3"/>
+    <rect x="1030" y="310" width="28" height="70" rx="3"/>
+    <rect x="1072" y="280" width="28" height="100" rx="3"/>
+  </g>
+  <path d="M939 386H1110" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600" fill="#0b1f3a" text-anchor="middle">
+    <text x="192" y="612">GRID SUPPLY</text>
+    <text x="622" y="612">BUSINESS OPERATIONS</text>
+    <text x="1041" y="612">BACKUP GENERATION</text>
+  </g>
+  <g font-family="Inter,Arial,sans-serif" font-size="17" fill="#475569">
+    <text x="64" y="683">Grid &amp; Distribution Intelligence</text>
+    <text x="1216" y="683" text-anchor="end">Original editorial illustration</text>
+  </g>
+</svg>

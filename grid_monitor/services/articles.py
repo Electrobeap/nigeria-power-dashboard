@@ -23,6 +23,7 @@ ARTICLE_CATEGORIES = (
 )
 
 ARTICLE_IMAGE_ALTS = {
+    "hidden-cost-of-unreliable-electricity-nigeria": "Original Nigeria Power Data illustration of a business switching from an interrupted grid connection to a backup generator, with rising operating costs.",
     "understanding-nigerias-national-grid": "High-voltage substation and transmission lines representing Nigeria's national grid infrastructure.",
     "how-electricity-is-generated-in-nigeria": "Hydroelectric dam and power station with transmission lines representing electricity generation.",
     "understanding-discos-and-gencos": "Electrical substation and power lines showing the connection between generation, transmission, and distribution.",
@@ -142,8 +143,12 @@ def _article(
     popular_score: int = 50,
     published_at: str = ARTICLE_PUBLISHED_AT,
     updated_at: str = ARTICLE_UPDATED_AT,
+    calculator: str | None = None,
+    image_srcset: str = "",
+    include_planning_notes: bool = True,
 ) -> dict[str, Any]:
-    sections = [*sections, _research_notes_section(title, category)]
+    if include_planning_notes:
+        sections = [*sections, _research_notes_section(title, category)]
     photo = ARTICLE_PHOTOS.get(slug)
     article = {
         "slug": slug,
@@ -156,7 +161,7 @@ def _article(
         "updated_at": updated_at,
         "keywords": keywords,
         "image": _photo_url(photo["base"]) if photo else f"/static/images/articles/{slug}.webp",
-        "image_srcset": _photo_srcset(photo["base"]) if photo else "",
+        "image_srcset": _photo_srcset(photo["base"]) if photo else image_srcset,
         "image_fallback": _photo_url(photo["base"], fmt="jpg", quality=78)
         if photo
         else f"/static/images/articles/{slug}.svg",
@@ -174,6 +179,7 @@ def _article(
         "references": references,
         "featured": featured,
         "popular_score": popular_score,
+        "calculator": calculator,
     }
     article["word_count"] = _word_count(article)
     article["read_minutes"] = max(4, ceil(article["word_count"] / 220))
@@ -213,6 +219,8 @@ def _word_count(article: dict[str, Any]) -> int:
     for section in article["sections"]:
         words.append(section["heading"])
         words.extend(section.get("paragraphs", []))
+        words.extend(section.get("bullets", []))
+        words.extend(section.get("paragraphs_after", []))
         table = section.get("table") or {}
         words.extend(table.get("headers", []))
         for row in table.get("rows", []):
@@ -259,11 +267,125 @@ COMMON_REFERENCES = [
 
 ARTICLES = (
     _article(
+        slug="hidden-cost-of-unreliable-electricity-nigeria",
+        title="The Hidden Cost of Unreliable Electricity: What Power Outages Really Cost Nigerian Businesses",
+        description="Estimate the extra cost of backup electricity for a Nigerian business, compare published energy-cost ranges, and understand what an outage budget leaves out.",
+        category="Data Analysis",
+        published_at="2026-12-11",
+        updated_at="2026-12-11",
+        featured=True,
+        popular_score=50,
+        calculator="electricity-cost",
+        include_planning_notes=False,
+        image_srcset="/static/images/articles/hidden-cost-of-unreliable-electricity-nigeria-640.webp 640w, /static/images/articles/hidden-cost-of-unreliable-electricity-nigeria.webp 1280w",
+        keywords=["electricity cost", "Nigeria", "power outages", "business energy costs", "diesel generator", "backup power", "distribution", "cost calculator"],
+        sections=[
+            _section("electricity-and-business", "Electricity and business continuity", [
+                "For many Nigerian businesses, electricity is not simply a utility expense. It is a determining factor in operational efficiency, profitability and long-term competitiveness.",
+                "When grid electricity becomes unavailable, businesses frequently turn to alternative power sources. Although generators provide operational continuity, the financial implications can be substantial.",
+            ]),
+            _section("electricity-cost-comparison", "The true price of electricity in Nigeria", [
+                "The Federal Ministry of Finance's Nigeria Economic Update, published on 7 December 2026, provides the following estimated electricity cost benchmarks:",
+            ], table={
+                "headers": ["Electricity source", "Estimated cost per kWh"],
+                "rows": [
+                    ["Grid electricity - Bands C-E", "\u20a631-\u20a656"],
+                    ["Grid electricity - Band B", "\u20a661-\u20a669"],
+                    ["Rooftop solar with battery storage", "\u20a690-\u20a6160"],
+                    ["Grid electricity - Band A", "\u20a6160-\u20a6210"],
+                    ["Solar hybrid mini-grid", "\u20a6290-\u20a6380"],
+                    ["Diesel generator", "\u20a6540-\u20a6750"],
+                    ["Small petrol generator", "\u20a6700-\u20a61,030"],
+                ],
+            }) | {"paragraphs_after": [
+                "These figures are model-based benchmarks, not verified costs for individual facilities or universally applicable electricity tariffs.",
+                "Using the midpoint of the published estimates, diesel-generated electricity costs approximately 3.5 times as much as Band A grid electricity.",
+            ], "links": [{"label": "Read the Ministry source, page 43 (PDF)", "url": "https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf#page=43"}]},
+            _section("worked-example", "What does an electricity outage actually cost?", [
+                "Consider a hypothetical commercial facility with an average backup electricity demand of 25 kW, operating its diesel generator for four hours daily over 26 working days each month.",
+                "Monthly backup electricity consumption: 25 \u00d7 4 \u00d7 26 = 2,600 kWh.",
+                "Using the midpoint electricity cost benchmarks:",
+            ]) | {"bullets": [
+                "Diesel electricity: \u20a6645/kWh.",
+                "Band A grid electricity: \u20a6185/kWh.",
+                "Monthly diesel electricity cost: \u20a61,677,000.",
+                "Equivalent grid electricity cost: \u20a6481,000.",
+                "Additional monthly electricity cost: \u20a61,196,000.",
+                "Annualised additional electricity cost: \u20a614,352,000.",
+            ], "paragraphs_after": ["This is an illustrative scenario, not an actual facility assessment or guaranteed saving."]},
+            _section("electricity-cost-calculator", "Calculate your business electricity reliability cost", []) | {
+                "calculator": True,
+                "paragraphs_after": [
+                    "Businesses can estimate the additional cost of backup electricity using their average electrical load, generator operating hours, operating days and the difference between backup generation costs and grid electricity costs.",
+                    "Actual results depend on generator efficiency, fuel prices, maintenance, equipment condition and electrical demand.",
+                ],
+            },
+            _section("supply-hours", "Why electricity supply hours alone are insufficient", [
+                "Two businesses connected to the same electricity feeder may experience similar supply interruptions but incur substantially different financial losses.",
+                "Outage duration alone cannot adequately describe the economic impact of unreliable electricity. A comprehensive reliability assessment should connect electricity supply records with actual facility operating conditions.",
+            ]),
+            _section("feeder-financial-intelligence", "From feeder intelligence to financial intelligence", [
+                "NigeriaPowerData proposes a facility-level research approach combining available feeder records with operational information supplied by participating businesses.",
+                "An initial seven-day assessment could collect:",
+            ]) | {"bullets": [
+                "Feeder-reported electricity availability.", "Actual facility grid availability.",
+                "Generator start and stop times.", "Fuel purchases and consumption records.",
+                "Metered electricity generation or estimated electrical load.",
+                "Applicable grid electricity tariffs.", "Relevant maintenance expenses.",
+            ], "paragraphs_after": [
+                "Comparing these records would help identify the incremental cost of backup electricity and distinguish feeder-related interruptions from internal electrical faults or other operational factors.",
+                "Where actual generator output is unavailable, estimates should be clearly identified and accompanied by their assumptions.",
+            ]},
+            _section("measuring-diesel-cost", "Measuring the actual cost of diesel generation", [
+                "A facility can calculate its fuel-only generation cost by dividing the value of diesel consumed by the electricity generated during the same period.",
+                "Fuel purchases should be reconciled against opening and closing inventory because purchased fuel is not necessarily consumed immediately.",
+                "A comprehensive generation cost assessment may also include attributable maintenance, lubricants and equipment depreciation.",
+                "These costs should be distinguished from lost production, spoiled inventory and other indirect economic losses.",
+            ]),
+            _section("business-decisions", "How businesses can use electricity cost intelligence", [
+                "Electricity reliability and cost intelligence can support:",
+            ]) | {"bullets": ["Backup power budgeting.", "Solar and battery investment decisions.",
+                              "Commercial facility selection.", "Operational planning.", "Infrastructure investment decisions."]},
+            _section("reliable-electricity-economy", "Towards a more reliable electricity economy", [
+                "Nigeria's electricity challenge cannot be understood through generation capacity or electricity tariffs alone.",
+                "By connecting electricity data with operational and financial information, energy intelligence can become a practical business decision-making tool.",
+                "NigeriaPowerData is exploring this approach through its proposed feeder reliability and facility cost assessment pilot.",
+                "Businesses interested in participating in the pilot or discussing their energy analytics requirements are invited to contact the NigeriaPowerData team through the existing verified business enquiry channel.",
+            ]) | {"links": [{"label": "Contact the NigeriaPowerData team", "url": "/contact"}]},
+            _section("source-and-methodology", "Source and methodology", [
+                "Federal Ministry of Finance, Nigeria Economic Update, 7 December 2026, page 43.",
+                "The underlying energy balance and transition model contains estimates rather than an official Energy Commission of Nigeria energy balance.",
+                "All facility calculations are illustrative. Actual costs should be established using site-specific electricity bills, fuel consumption, generator output and operational records.",
+                "NigeriaPowerData is an energy intelligence initiative of Jirow Technologies Limited.",
+            ]) | {"links": [
+                {"label": "Federal Ministry of Finance source, page 43 (PDF)", "url": "https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf#page=43"},
+                {"label": "Live generation context", "url": "/#generation"},
+                {"label": "Distribution intelligence", "url": "/#distribution"},
+                {"label": "Explore state intelligence", "url": "/states"},
+                {"label": "Platform methodology", "url": "/methodology"},
+                {"label": "Data provenance", "url": "/data-sources"},
+                {"label": "Understanding DISCOs and GENCOs", "url": "/articles/understanding-discos-and-gencos"},
+            ]},
+        ],
+        faqs=[
+            {"question": "Does this calculator measure my business's outage losses?", "answer": "No. It estimates an electricity-spending difference from your assumptions. It excludes lost sales, spoiled stock, downtime, equipment damage and investment costs unless already included in a comparable unit rate."},
+            {"question": "Are NGN 645/kWh and NGN 185/kWh official tariffs?", "answer": "No. They are arithmetic midpoints of indicative diesel and Band A grid ranges on page 43 of the Ministry's 7 December 2026 update. Use your applicable bill and consistent generator records instead."},
+            {"question": "Why does the annual result multiply by twelve?", "answer": "It shows twelve identical months. It does not forecast fuel prices, tariff changes, seasonal demand or future grid availability."},
+            {"question": "Are my calculator inputs saved or submitted?", "answer": "The calculator processes inputs in your browser without sending them to an API, adding them to a URL, or saving them in browser storage. See the site's Privacy Policy for existing site analytics."},
+            {"question": "Can the comparison show a negative additional cost?", "answer": "Yes. If your backup unit rate is lower than your grid rate, the signed difference is negative. Check that the rates cover equivalent costs before interpreting this as a saving."},
+        ],
+        references=[
+            {"label": "Federal Ministry of Finance: Nigeria Economic Update, 7 December 2026, page 43 (indicative 2026 energy costs)", "url": "https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf#page=43"},
+            {"label": "Nigeria Power Data methodology", "url": "/methodology"},
+            {"label": "Nigeria Power Data sources and provenance", "url": "/data-sources"},
+        ],
+    ),
+    _article(
         slug="understanding-nigerias-national-grid",
         title="Understanding Nigeria's National Grid",
         description="A practical guide to how Nigeria's national grid connects generation, transmission, distribution, and live operating data.",
         category="Grid Operations",
-        featured=True,
+        featured=False,
         popular_score=99,
         keywords=["national grid", "NIGGRID", "TCN", "grid operations", "power system"],
         sections=[
@@ -952,6 +1074,8 @@ def _search_blob(article: dict[str, Any]) -> str:
     for section in article["sections"]:
         parts.append(section["heading"])
         parts.extend(section.get("paragraphs", []))
+        parts.extend(section.get("bullets", []))
+        parts.extend(section.get("paragraphs_after", []))
         table = section.get("table") or {}
         parts.extend(table.get("headers", []))
         for row in table.get("rows", []):
