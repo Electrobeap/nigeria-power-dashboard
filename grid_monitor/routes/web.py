@@ -1016,6 +1016,11 @@ def content_page(page_slug):
     )
 
 
+@web_bp.get("/ads.txt")
+def ads_txt():
+    return send_from_directory(current_app.static_folder, "ads.txt", mimetype="text/plain")
+
+
 @web_bp.get("/robots.txt")
 def robots():
     sitemap_url = f"{current_app.config['APP_BASE_URL']}/sitemap.xml"

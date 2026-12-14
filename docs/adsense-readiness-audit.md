@@ -36,9 +36,53 @@ Original ten-article dates are untouched.
 | Calculator privacy | The calculator uses no API, form submission, URL state, storage or analytics events. Inputs have no submitted names. Copy estimate writes to the clipboard only on explicit action, with a local selectable-text fallback. Calculator/results/fallback are Clarity-masked; existing analytics tags are preserved. | Confirm masking in the real Clarity project and inspect actual analytics network traffic. Controlled tests do not establish third-party compliance. |
 | About/contact | Public About, Contact, Privacy and Terms pages exist. About/Contact use `CONTACT_EMAIL`, `RESEARCH_EMAIL`, `ADS_EMAIL`. On 11 December 2026 the live Contact page displayed hello@nigeriapowerdata.com, the domain returned Zoho MX records, and the owner explicitly confirmed this mailbox is active and monitored. | No test email was sent; delivery was not independently tested. Maintain the monitored address and accurate operator details. |
 | Ad layout | `partials/ad_placeholder.html` reserves space. The homepage has a bottom placement; articles have title, mid-content and before-related placements. The calculator is not split by an ad. `AD_RENDER_MODE` defaults to placeholder; even the existing adsense mode only supplies an empty mount. | Keep live code absent. Review labels, density, accidental-click risk and responsive sizes with actual creatives before serving ads. Do not add ads between dashboard KPIs/charts. |
-| ads.txt | No root ads.txt route or actual publisher record is present in this baseline. It is not fabricated in this PR. | Once the account supplies its exact authorised-seller line, add a reviewed root `/ads.txt` text response and verify crawling. Google describes ads.txt as recommended, not a universal approval guarantee. Never insert example publisher IDs as real credentials. |
-| Publisher verification | No AdSense publisher verification meta tag or ad-serving script is installed. Existing GA4/Clarity identifiers are unrelated and cannot establish publisher ownership. | Use only the owner-supplied verification method. A shared head partial across public templates or a verified ads.txt response is an integration point for a separate reviewed change; do not inject ad code into private account/billing pages. |
+| ads.txt | The 11 December verification follow-up adds the owner's exact authorised-seller entry in `static/ads.txt`, served publicly at `/ads.txt` by the existing web blueprint. No existing seller file/route was found; the live URL returned 404 before this change. The complete file is served unchanged so additional reviewed entries are preserved. | Owner approval, merge and Render deployment are still required. Then verify the live root URL returns HTTP 200 and text/plain, and request an AdSense recheck. No claim of Google verification or approval is made. |
+| Publisher verification | The owner supplied the genuine AdSense ads.txt snippet for `pub-1320524776998230`. No publisher meta tag, advertising JavaScript or Auto Ads code is added. Existing GA4/Clarity remain untouched. | After deployment, use the ads.txt verification option in AdSense Sites and check the account's reported status. Publisher verification, site review and ad activation are separate decisions; do not enable serving as part of this change. |
 | Performance | Article-specific JS/CSS are loaded only for this calculator. There is no new framework or runtime dependency. Local WebP sizes and dimensions, image loading, overflow and layout-shift behavior are regression-tested. Existing static caching/gzip remain unchanged. | Obtain production Lighthouse/PageSpeed and field CrUX/Search Console evidence after approval. No score above 90 or zero field CLS is claimed from this audit. |
+
+## Ads.txt verification follow-up: 11 December 2026
+
+This focused follow-up is based on released main commit
+`5e5ccea8a02ce36533cddd36ec61546e37d40d2f`. The owner supplied the following
+entry directly from the AdSense dashboard:
+
+```text
+google.com, pub-1320524776998230, DIRECT, f08c47fec0942fa0
+```
+
+The entry is stored in `grid_monitor/static/ads.txt`, with a trailing newline
+and no byte-order mark. The literal `/ads.txt` route serves the complete file
+using Flask's existing `send_from_directory` helper, with no authentication,
+redirect, template, external request or subscription check. GET returns HTTP 200
+and `text/plain; charset=utf-8`; HEAD is supported. The root route uses the
+existing short public response cache. The existing robots policy already allows
+Google's crawlers to fetch this path; no crawl-policy changes were necessary.
+Additional legitimate seller entries can be appended to the file after review;
+the route does not filter or rewrite them. No earlier entries were removed.
+
+Seven focused regression cases passed locally, covering anonymous GET/HEAD,
+premium gating on/off, exact file contents, preservation of additional entries,
+IndexNow route coexistence, crawler access and absence of ad-script injection
+on public pages. Python compilation and dependency consistency checks passed.
+The new tests pass Ruff checks. The existing `web.py` unused `trend` variable
+(F841) also exists on main and is not changed by this follow-up. Full regression
+and GitHub Actions outcomes are recorded in the pull request.
+
+This implementation does not activate advertisements, Auto Ads or billing.
+It needs no environment variables, database migration or Render configuration
+change. The publisher ID is intentionally public, not an API credential.
+No production deployment or AdSense account action is performed by this PR.
+
+After owner approval and the normal merge/deployment workflow:
+
+1. Confirm `https://nigeriapowerdata.com/ads.txt` returns HTTP 200, text/plain
+   and the exact owner-authorised entry without an authentication challenge.
+2. In AdSense Sites, select the site's ads.txt verification option and check for
+   updates. Google's crawl/status update is an external check; local tests do
+   not establish ownership verification or approval. See the
+   [official ads.txt guide](https://support.google.com/adsense/answer/12171612?hl=en).
+3. Complete Google's site review and the outstanding privacy/consent work before
+   considering ad activation in a separately approved change. Keep Auto Ads off.
 
 ## Calculator contract
 
