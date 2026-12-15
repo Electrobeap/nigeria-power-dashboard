@@ -402,10 +402,11 @@ def test_public_services_preview_and_observations_survive_full_lifecycle(lifecyc
         town = next(node["slug"] for node in hierarchy_nodes() if node["level"] == "town")
     def public():
         for path in ("/", "/states", "/state/lagos", "/state/edo", "/region/north-central",
-                     "/research", "/articles", "/methodology", "/sitemap.xml", "/robots.txt",
+                     "/research", "/articles", "/methodology", "/robots.txt",
                      "/api/history?hours=8760&limit=20", "/api/states/lagos?hours=720",
                      "/api/regions/north-central?hours=720"):
             assert anonymous.get(path).status_code == 200, path
+        assert anonymous.get("/sitemap.xml").status_code == 404  # Isolated staging is not discoverable.
         preview = anonymous.get("/api/pro/towns/" + town)
         assert preview.status_code == 200 and preview.json["access"] == "pro_preview"
         assert preview.json["data_grade"] == "planning_estimate"

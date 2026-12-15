@@ -19,6 +19,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.security import generate_password_hash
 
 from grid_monitor.extensions import db
+from grid_monitor.services.transactional_email import send_resend_email
 from grid_monitor.subscription_models import AccountToken, AuthRateLimit, SubscriptionPlanPrice, UserSubscription, User, session_identifier, utc_now
 
 login_manager = LoginManager()
@@ -67,9 +68,14 @@ def init_accounts(app):
         raise RuntimeError("Production account cookies require HTTPS and SESSION_COOKIE_SECURE=true.")
     if app.config.get("AUTH_EMAIL_VERIFICATION_REQUIRED") and not app.config.get("AUTH_EMAIL_ENABLED"):
         raise RuntimeError("Required email verification needs configured email delivery.")
-    if app.config.get("AUTH_EMAIL_ENABLED") and not app.testing:
-        if not app.config.get("AUTH_SMTP_HOST") or not app.config.get("AUTH_MAIL_FROM"):
-            raise RuntimeError("Email delivery requires AUTH_SMTP_HOST and AUTH_MAIL_FROM.")
+    if app.config.get("AUTH_EMAIL_ENABLED"):
+        backend = app.config.get("AUTH_EMAIL_BACKEND", "smtp")
+        if backend not in {"smtp", "resend"}:
+            raise RuntimeError("Choose a supported account email backend.")
+        if not app.testing:
+            credential = "AUTH_SMTP_HOST" if backend == "smtp" else "AUTH_RESEND_API_KEY"
+            if not app.config.get(credential) or not app.config.get("AUTH_MAIL_FROM"):
+                raise RuntimeError("Email delivery requires the selected transport and AUTH_MAIL_FROM.")
     app.extensions["account_dummy_hash"] = generate_password_hash(secrets.token_urlsafe(32), method="scrypt:32768:8:3")
 
 
@@ -192,6 +198,9 @@ def _deliver_email(app, email, purpose):
             )
             if app.testing and app.config.get("AUTH_MAIL_SENDER"):
                 app.config["AUTH_MAIL_SENDER"](message)
+                return
+            if app.config.get("AUTH_EMAIL_BACKEND", "smtp") == "resend":
+                send_resend_email(message)
                 return
             context = ssl.create_default_context()
             with smtplib.SMTP(app.config["AUTH_SMTP_HOST"], app.config["AUTH_SMTP_PORT"], timeout=10) as smtp:

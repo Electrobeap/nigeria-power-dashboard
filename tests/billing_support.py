@@ -43,6 +43,7 @@ class BillingConfig(Config):
     PAYSTACK_SECRET_KEY = SECRET
     PAYSTACK_NGN_PRO_PLAN_CODE = PLAN
     PAYSTACK_TEST_INTEGRATION_ID = "123456"
+    PAYSTACK_WEBHOOK_ALLOW_LEGACY = True  # Explicit coverage for the deprecated transition mode.
     AUTH_EMAIL_ENABLED = False
     AUTH_EMAIL_VERIFICATION_REQUIRED = False
     SESSION_COOKIE_SECURE = False

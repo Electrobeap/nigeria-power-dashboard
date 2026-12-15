@@ -1,5 +1,10 @@
 # Stage C: Paystack sandbox billing (review required)
 
+The [Stage D2 runbook](subscriptions-stage-d2.md) updates webhook authentication,
+optional HTTPS email and controlled Render Free worker operations. Use that
+configuration for new staging tests; the original legacy-signature description
+below is retained only as historical context.
+
 This branch is not a production billing release. No deployment, merge, real charge,
 production flag change, or USD collection is authorized. Community data and the
 town/city Pro Preview remain public. The provisional Pro price is NGN 7,500/month;
@@ -27,11 +32,11 @@ USD 9/month remains display-only. Business/Enterprise remain Contact Sales.
   minimal billing fields are persisted, not cards, reusable authorization codes,
   API keys, raw bodies or subscription email tokens.
 - Raw-body digests deduplicate delivery; unique transaction IDs/references and
-  invoice codes prevent semantic replays. Paystack's documented signature has
-  no timestamp-based freshness contract: we do NOT reject legitimate delayed
-  events using an invented five-minute signature window. Old deliveries cannot
-  extend periods; current provider verification and immutable payment periods
-  are the authority.
+  invoice codes prevent semantic replays. Stage D2 validates Paystack-Signature
+  freshness with its dedicated signing secret. The deprecated X-Paystack-Signature
+  has no timestamp and is now explicit transition-only compatibility. Old
+  deliveries cannot extend periods; provider verification and immutable payment
+  periods remain authoritative.
 - Webhook acknowledgement follows durable insertion. A separate billing worker
   performs external calls; no work is appended to the electricity scheduler.
   Database leases serialize events per account across processes. Failed attempts
@@ -73,6 +78,9 @@ PAYSTACK_SANDBOX_ORIGIN=https://YOUR-APPROVED-STAGING-HOST
 PAYSTACK_SECRET_KEY=<test secret from the company Paystack dashboard>
 PAYSTACK_NGN_PRO_PLAN_CODE=<actual NGN monthly test plan code>
 PAYSTACK_TEST_INTEGRATION_ID=<actual integration ID from Paystack>
+PAYSTACK_WEBHOOK_SECRET=<test webhook signing secret from Paystack>
+PAYSTACK_WEBHOOK_ALLOW_LEGACY=false
+DEPLOYMENT_ENVIRONMENT=staging
 LIVE_BILLING_ENABLED=false
 USD_CHECKOUT_ENABLED=false
 PRO_PREVIEW_ENABLED=true
@@ -90,7 +98,8 @@ INDEXNOW_AUTO_NOTIFY_ENABLED=false
 
 Also configure existing SECRET_KEY (32+ random characters), DATABASE_URL for a
 **separate staging PostgreSQL database**, AUTH_SMTP_HOST/PORT/USERNAME/PASSWORD,
-AUTH_MAIL_FROM, and existing account security options. Never use production data
+AUTH_MAIL_FROM, and existing account security options. On Render Free, use the
+Stage D2 HTTPS mail adapter instead of blocked SMTP ports. Never use production data
 or keys. Keep PREMIUM_GATING_ENABLED=false unless staging authorization tests
 have been explicitly approved. No new secrets belong in Git, screenshots or logs.
 

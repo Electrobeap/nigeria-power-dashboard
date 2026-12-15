@@ -1023,6 +1023,8 @@ def ads_txt():
 
 @web_bp.get("/robots.txt")
 def robots():
+    if current_app.config["IS_STAGING"]:
+        return Response("User-agent: *\nDisallow: /\n", mimetype="text/plain")
     sitemap_url = f"{current_app.config['APP_BASE_URL']}/sitemap.xml"
     body = "\n".join(
         [
@@ -1077,6 +1079,8 @@ def robots():
 
 @web_bp.get("/sitemap.xml")
 def sitemap():
+    if current_app.config["IS_STAGING"]:
+        abort(404)
     url_entries = "\n".join(
         f"""  <url>
     <loc>{entry['loc']}</loc>

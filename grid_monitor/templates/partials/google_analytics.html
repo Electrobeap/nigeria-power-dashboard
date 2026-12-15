@@ -1,3 +1,4 @@
+{% if not config.IS_STAGING %}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DT9LWGETK7"></script>
 <script>
@@ -7,3 +8,4 @@
 
   gtag('config', 'G-DT9LWGETK7');
 </script>
+{% endif %}
