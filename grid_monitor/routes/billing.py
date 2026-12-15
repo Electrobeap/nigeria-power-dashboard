@@ -148,7 +148,8 @@ def webhook():
     if len(raw) > 65536:
         abort(413)
     try:
-        inserted = receive_webhook(raw, request.headers.get("x-paystack-signature", ""))
+        inserted = receive_webhook(raw, request.headers.get("x-paystack-signature", ""),
+                                   signing_header=request.headers.get("Paystack-Signature"))
     except BillingError as error:
         return {"ok": False, "code": error.code}, 401 if error.code == "invalid_webhook_signature" else 400
     return {"ok": True, "queued": inserted}, 200

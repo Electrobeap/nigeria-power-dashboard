@@ -58,9 +58,10 @@ jobs:
       - run: python -m pip install -r requirements-test.txt
       - name: Dependency consistency
         run: python -m pip check
-      - name: Stage D1 static analysis
+      - name: Account and billing static analysis
         run: |
           python -m ruff check --select E9,F tests/billing_support.py tests/billing_transport.py tests/test_subscription_lifecycle.py tests/test_testing_safety.py
+          python -m ruff check --select E9,F grid_monitor/services/paystack_webhooks.py grid_monitor/services/transactional_email.py grid_monitor/services/accounts.py grid_monitor/services/paystack.py grid_monitor/services/billing.py grid_monitor/routes/billing.py tests/test_paystack_webhook_signatures.py tests/test_transactional_email.py tests/test_staging_isolation.py
           python -m mypy --strict --follow-imports=skip tests/billing_transport.py
       - run: python -m compileall -q app.py grid_monitor migrations tools tests
       - run: python -m tools.research_publications validate

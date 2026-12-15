@@ -66,6 +66,12 @@ def run_startup_migrations() -> None:
 def create_app(config_class: type[Config] = Config) -> Flask:
     app = Flask(__name__)
     app.config.from_object(config_class)
+    if app.config["DEPLOYMENT_ENVIRONMENT"] not in {"production", "staging"}:
+        raise RuntimeError("DEPLOYMENT_ENVIRONMENT must be production or staging.")
+    app.config["IS_STAGING"] = (app.config["DEPLOYMENT_ENVIRONMENT"] == "staging"
+                                or app.config.get("BILLING_ENVIRONMENT") == "staging")
+    if app.config["IS_STAGING"]:
+        app.config.update(INDEXNOW_ENABLED=False, INDEXNOW_AUTO_NOTIFY_ENABLED=False)
 
     configure_logging(app)
     db.init_app(app)
@@ -116,6 +122,8 @@ def create_app(config_class: type[Config] = Config) -> Flask:
     def add_production_headers(response):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if app.config["IS_STAGING"]:
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         if request.path.startswith("/static/"):
             response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         elif request.path in {"/favicon.svg", "/robots.txt", "/sitemap.xml"}:
@@ -132,6 +140,8 @@ def create_app(config_class: type[Config] = Config) -> Flask:
         if request.path.startswith("/api/pro/"):
             response.headers["X-Robots-Tag"] = "noindex, nofollow"
             response.headers["Pragma"] = "no-cache"
+        if app.config["IS_STAGING"]:
+            response.headers["Cache-Control"] = "private, no-store"
 
         accepts_gzip = "gzip" in request.headers.get("Accept-Encoding", "").lower()
         should_compress = (

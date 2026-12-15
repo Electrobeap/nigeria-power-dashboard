@@ -6,7 +6,7 @@
     <meta name="description" content="{{ article.description }}">
     <meta name="keywords" content="{{ article.keywords | join(', ') }}">
     <meta name="author" content="{{ article.author }}">
-    <meta name="robots" content="index, follow">
+    {% include "partials/robots_meta.html" %}
     <meta name="theme-color" content="#0B1F3A">
     {% include "partials/social_meta.html" %}
     <title>{{ article.title }} | Nigeria Power Data</title>

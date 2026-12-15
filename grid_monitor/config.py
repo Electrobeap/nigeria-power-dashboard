@@ -129,6 +129,7 @@ class Config:
     API_NAME = "Nigeria Power Grid Monitor API"
     API_VERSION = os.environ.get("API_VERSION", "2.0.0")
     APP_BASE_URL = os.environ.get("APP_BASE_URL", "https://nigeriapowerdata.com").rstrip("/")
+    DEPLOYMENT_ENVIRONMENT = os.environ.get("DEPLOYMENT_ENVIRONMENT", "production").strip().lower()
     SOCIAL_DEFAULT_IMAGE = os.environ.get("SOCIAL_DEFAULT_IMAGE", "/static/images/og-image.png")
     SOCIAL_IMAGE_WIDTH = _env_int("SOCIAL_IMAGE_WIDTH", 1200)
     SOCIAL_IMAGE_HEIGHT = _env_int("SOCIAL_IMAGE_HEIGHT", 630)
@@ -182,6 +183,9 @@ class Config:
     PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
     PAYSTACK_NGN_PRO_PLAN_CODE = os.environ.get("PAYSTACK_NGN_PRO_PLAN_CODE", "")
     PAYSTACK_TEST_INTEGRATION_ID = os.environ.get("PAYSTACK_TEST_INTEGRATION_ID", "")
+    PAYSTACK_WEBHOOK_SECRET = os.environ.get("PAYSTACK_WEBHOOK_SECRET", "")
+    PAYSTACK_WEBHOOK_PREVIOUS_SECRET = os.environ.get("PAYSTACK_WEBHOOK_PREVIOUS_SECRET", "")
+    PAYSTACK_WEBHOOK_ALLOW_LEGACY = _env_bool("PAYSTACK_WEBHOOK_ALLOW_LEGACY", False)
     LIVE_BILLING_ENABLED = _env_bool("LIVE_BILLING_ENABLED", False)
     USD_CHECKOUT_ENABLED = _env_bool("USD_CHECKOUT_ENABLED", False)
     SESSION_COOKIE_HTTPONLY = True
@@ -193,6 +197,8 @@ class Config:
     WTF_CSRF_TIME_LIMIT = 3600
     AUTH_TRUST_PROXY_HOPS = max(0, min(3, _env_int("AUTH_TRUST_PROXY_HOPS", 0)))
     AUTH_EMAIL_ENABLED = _env_bool("AUTH_EMAIL_ENABLED", False)
+    AUTH_EMAIL_BACKEND = os.environ.get("AUTH_EMAIL_BACKEND", "smtp").strip().lower()
+    AUTH_RESEND_API_KEY = os.environ.get("AUTH_RESEND_API_KEY", "")
     AUTH_EMAIL_VERIFICATION_REQUIRED = _env_bool("AUTH_EMAIL_VERIFICATION_REQUIRED", True)
     AUTH_SMTP_HOST = os.environ.get("AUTH_SMTP_HOST", "")
     AUTH_SMTP_PORT = _env_int("AUTH_SMTP_PORT", 587)

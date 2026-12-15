@@ -104,6 +104,8 @@ Auth/account routes are noindex and omitted from sitemap; pricing is included.
 ## Email operations
 
 AUTH_EMAIL_ENABLED uses SMTP with mandatory STARTTLS and certificate validation.
+This remains the default. [Stage D2](subscriptions-stage-d2.md) adds an optional
+HTTPS Resend transport for environments such as Render Free that block SMTP.
 Delivery runs in a bounded single-worker queue per process (20 outstanding jobs),
 not the grid scheduler. Requests enqueue the same work for known/unknown
 addresses; account existence and mail errors are not disclosed in responses.

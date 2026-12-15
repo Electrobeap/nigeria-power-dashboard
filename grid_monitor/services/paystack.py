@@ -6,6 +6,7 @@ from flask import current_app
 import requests
 
 from grid_monitor.services.subscriptions import PRO_AMOUNTS_MINOR
+from grid_monitor.services.paystack_webhooks import validate_webhook_config
 
 API_ORIGIN = "https://api.paystack.co"
 PRODUCTION_HOSTS = {"nigeriapowerdata.com", "www.nigeriapowerdata.com",
@@ -46,6 +47,7 @@ def validate_sandbox_config(app):
         raise RuntimeError("Configure an actual Paystack NGN test plan.")
     if not re.fullmatch(r"[1-9][0-9]{0,19}", str(config.get("PAYSTACK_TEST_INTEGRATION_ID", ""))):
         raise RuntimeError("Configure the Paystack test integration ID.")
+    validate_webhook_config(config)
 
 
 def identifier(value, prefix=None):

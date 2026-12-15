@@ -122,10 +122,12 @@ dependency checks and browser regressions provide the available build validation
 
 Synthetic fixtures prove the application's behavior against specified response
 contracts, not Paystack account eligibility, actual provider API behavior, payment
-settlement, real renewal timing or live webhook delivery. HMAC authenticates raw
-bodies but has no signed freshness timestamp in this integration: replay safety is
-provided by durable event deduplication, verified provider state, unique payments
-and immutable paid periods, not a fabricated webhook timestamp.
+settlement, real renewal timing or live webhook delivery. These original fixtures
+explicitly exercise the deprecated, untimestamped signature for compatibility.
+[Stage D2](subscriptions-stage-d2.md) adds the current timestamped signing protocol
+and disables legacy acceptance by default. Durable event deduplication, verified
+provider state, unique payments and immutable paid periods still prevent replay
+from granting additional access.
 
 Before genuine sandbox testing, obtain approval for a separate HTTPS staging
 origin and isolated staging database/worker, a Paystack test account/integration

@@ -3,7 +3,6 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import hmac
 import json
-import re
 import secrets
 import time
 
@@ -15,6 +14,7 @@ from sqlalchemy.exc import IntegrityError
 from grid_monitor.billing_models import BillingAccount, BillingEvent, BillingInvoice, BillingPayment
 from grid_monitor.extensions import db
 from grid_monitor.services.paystack import BillingError, identifier, provider, provider_url, sandbox_enabled, test_object, validate_plan
+from grid_monitor.services.paystack_webhooks import verify_signature
 from grid_monitor.services.subscriptions import PRICING_VERSION, PRO_AMOUNTS_MINOR
 from grid_monitor.subscription_models import SubscriptionPlanPrice, User, UserSubscription, utc_now
 
@@ -76,10 +76,8 @@ def _invoice_fields(data):
         "transaction": transaction}
 
 
-def receive_webhook(raw, signature):
-    secret = current_app.config["PAYSTACK_SECRET_KEY"].encode()
-    expected = hmac.new(secret, raw, hashlib.sha512).hexdigest()
-    if not isinstance(signature, str) or not re.fullmatch(r"[a-fA-F0-9]{128}", signature) or not hmac.compare_digest(expected, signature.lower()):
+def receive_webhook(raw, signature, *, signing_header=None):
+    if not verify_signature(raw, signing_header, signature, current_app.config):
         raise BillingError("invalid_webhook_signature", False)
     try:
         event = json.loads(raw)
