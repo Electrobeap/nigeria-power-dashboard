@@ -9,6 +9,17 @@ import pytest
 PUBLISHER_ENTRY = "google.com, pub-1320524776998230, DIRECT, f08c47fec0942fa0"
 
 
+def test_homepage_serves_one_adsense_verification_tag_without_ad_scripts(client):
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 200
+    page = BeautifulSoup(response.data, "html.parser")
+    tags = page.select('meta[name="google-adsense-account"]')
+    assert len(tags) == 1
+    assert tags[0].parent is page.head
+    assert tags[0]["content"] == "ca-pub-1320524776998230"
+    assert "adsbygoogle" not in response.get_data(as_text=True)
+
+
 @pytest.mark.parametrize("gating_enabled", [False, True])
 def test_ads_txt_is_public_plain_text(client, app, gating_enabled):
     app.config.update(
@@ -50,10 +61,14 @@ def test_ads_txt_does_not_shadow_indexnow_or_change_crawl_rules(client, app):
     assert response.status_code == 200
     assert response.get_data(as_text=True) == key
     assert client.get("/not-an-indexnow-key.txt").status_code == 404
+    response = client.get("/robots.txt")
+    assert response.status_code == 200
+    assert response.mimetype == "text/plain"
     robots = RobotFileParser()
-    robots.parse(client.get("/robots.txt").get_data(as_text=True).splitlines())
+    robots.parse(response.get_data(as_text=True).splitlines())
     for agent in ("Googlebot", "Mediapartners-Google", "AdsBot-Google", "Bingbot", "*"):
-        assert robots.can_fetch(agent, app.config["APP_BASE_URL"].rstrip("/") + "/ads.txt")
+        for path in ("/", "/ads.txt"):
+            assert robots.can_fetch(agent, app.config["APP_BASE_URL"].rstrip("/") + path)
 
 
 @pytest.mark.parametrize("path", ["/about", "/pricing", "/articles/hidden-cost-of-unreliable-electricity-nigeria"])
